@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS urls (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    original_url TEXT NOT NULL,
+    alias VARCHAR(20) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    CONSTRAINT urls_alias_key UNIQUE (alias)
+);
